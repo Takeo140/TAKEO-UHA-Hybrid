@@ -1,0 +1,93 @@
+{
+  "protocol": "test 250 traj seed999 window16 36000 windows; rollout10 start16 + multistart(16,48,80,112); selection on val seed1234 only",
+  "families": {
+    "unified": {
+      "members": 2,
+      "params": 255664,
+      "test_rmse": 0.0006644816021434963,
+      "rollout10": 0.04577484275619244,
+      "rollout10_multistart": 0.0321891523394983
+    },
+    "symplectic": {
+      "members": 2,
+      "params": 275644,
+      "test_rmse": 0.0006145801744423807,
+      "rollout10": 0.04283370075198897,
+      "rollout10_multistart": 0.030840828930425845
+    },
+    "uha": {
+      "members": 1,
+      "params": 116884,
+      "test_rmse": 0.0001361515314783901,
+      "rollout10": 0.0777069004287523,
+      "rollout10_multistart": 0.043575201435921716
+    },
+    "acm": {
+      "members": 6,
+      "params": 221562,
+      "test_rmse": 0.00015453937521670014,
+      "rollout10": 0.10548049421025957,
+      "rollout10_multistart": 0.05608245183245766
+    }
+  },
+  "candidates": {
+    "best_val_score_static": {
+      "weights": [
+        0.0,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "decay": null,
+      "val_rmse": 0.00024500713334418833,
+      "val_rollout10": 0.03388826915931252,
+      "test_rmse": 0.000315189448883757,
+      "rollout10": 0.03702174158693729,
+      "rollout10_multistart": 0.026768069502318432
+    },
+    "best_val_score_decay": {
+      "weights": [
+        0.0,
+        0.02,
+        0.49,
+        0.49
+      ],
+      "decay": 0.05,
+      "val_rmse": 0.00010154232586501166,
+      "val_rollout10": 0.017603037066770907,
+      "test_rmse": 0.00011508417810546234,
+      "rollout10": 0.019353072949633416,
+      "rollout10_multistart": 0.017851044316743704
+    },
+    "best_val_rmse": {
+      "weights": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "decay": null,
+      "val_rmse": 0.00010327078780392185,
+      "val_rollout10": 0.0860242485807281,
+      "test_rmse": 0.00011733832070603967,
+      "rollout10": 0.07795287944106838,
+      "rollout10_multistart": 0.04181440042494744
+    },
+    "equal_weight": {
+      "weights": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "decay": null,
+      "val_rmse": null,
+      "val_rollout10": null,
+      "test_rmse": 0.0003195637254975736,
+      "rollout10": 0.039213070179726306,
+      "rollout10_multistart": 0.026712335626883427
+    }
+  },
+  "inference_samples_per_sec_batch512_all_families": 270.2103869688825,
+  "seconds": 279.64123034477234
+}
