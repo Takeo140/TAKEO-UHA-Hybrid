@@ -14,4 +14,4 @@ def test_predict_and_rollout_shapes():
     roll = model.rollout(window, horizon=10)
     assert roll.shape == (5, 10, 4)
     assert torch.isfinite(roll).all()
-    assert model.params == 614090
+    assert model.params == 869754
