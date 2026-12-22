@@ -1,5 +1,7 @@
 name: CI
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -7,7 +9,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-      - run: pip install -r requirements.txt pytest
-      - run: pytest -q
-      - run: python hybrid.py
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install numpy pytest
+      - name: Run tests
+        run: pytest -q tests/
+      - name: Run hybrid demo
+        run: python hybrid.py
