@@ -1,0 +1,37 @@
+name: unzip-bootstrap
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract archive
+        run: |
+          python3 - <<'PY'
+          import zipfile, os, shutil, pathlib
+          z=zipfile.ZipFile('takeo-uha-hybrid.zip')
+          print('\n'.join(z.namelist()))
+          z.extractall('/tmp/extract')
+          root=pathlib.Path('/tmp/extract')
+          entries=[p for p in root.iterdir() if p.name!='__MACOSX']
+          if len(entries)==1 and entries[0].is_dir():
+              root=entries[0]
+          for p in root.iterdir():
+              if p.name=='__MACOSX': continue
+              if p.name=='.github':
+                  dest=pathlib.Path('.extracted-github')
+                  if dest.exists(): shutil.rmtree(dest)
+                  shutil.copytree(p, dest)
+              elif p.is_dir():
+                  shutil.copytree(p, p.name, dirs_exist_ok=True)
+              else:
+                  shutil.copy2(p, p.name)
+          os.remove('takeo-uha-hybrid.zip')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Add TAKEO-UHA-Hybrid contents'
+          git push
