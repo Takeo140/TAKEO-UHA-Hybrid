@@ -1,6 +1,5 @@
 # TAKEO-UHA Hybrid v2 (local improved version, 2026-12-23)
 
-Not yet on GitHub. Prepared locally; publication decision pending.
 
 ## What changed from v1
 1. Pattern-gated per-dimension family weights: windows are classified by
