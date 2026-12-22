@@ -1,0 +1,29 @@
+{
+  "protocol": "test 250 traj seed999 window16 36000 windows; rollout10 start16 + multistart(16,48,80,112); v2 refit on seeds 555+1234 after val selection",
+  "candidates": {
+    "v1": {
+      "test_rmse": 0.00011508417810546234,
+      "rollout10": 0.019353072949633416,
+      "rollout10_multistart": 0.017851044316743704,
+      "seconds": 47.89772844314575
+    },
+    "gated": {
+      "test_rmse": 0.00011248520604567602,
+      "rollout10": 0.021011984140970386,
+      "rollout10_multistart": 0.018821360977119676,
+      "seconds": 49.50461530685425
+    },
+    "deg2": {
+      "test_rmse": 7.302425365196541e-05,
+      "rollout10": 0.014203887010999975,
+      "rollout10_multistart": 0.008809599269577409,
+      "seconds": 47.18140435218811
+    },
+    "deg3": {
+      "test_rmse": 7.392105089820689e-06,
+      "rollout10": 0.003404244549140541,
+      "rollout10_multistart": 0.0029689593734114005,
+      "seconds": 48.91353750228882
+    }
+  }
+}
