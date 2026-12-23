@@ -1,0 +1,51 @@
+{
+  "protocol": "250 traj seed999, window16, stride4 subsample (9000 windows), target clean next state, RMSE over windows/dims",
+  "filter": "interp+hampel+SG5+dead-snap; robust direct model blended by sigma",
+  "scenarios": {
+    "clean": {
+      "raw_v2": 7.87828685133718e-06,
+      "practical": 0.008908347226679325,
+      "persistence": 0.06803075941771183
+    },
+    "noise_0.01": {
+      "raw_v2": 0.06949867308139801,
+      "practical": 0.01291203498840332,
+      "persistence": 0.06877372917759177
+    },
+    "noise_0.03": {
+      "raw_v2": 0.15023459494113922,
+      "practical": 0.014719774015247822,
+      "persistence": 0.07439931535448582
+    },
+    "noise_0.05": {
+      "raw_v2": 0.24097858369350433,
+      "practical": 0.01931437849998474,
+      "persistence": 0.08451955926071382
+    },
+    "noise03_missing_outlier_drop": {
+      "raw_v2": 1.5556336641311646,
+      "practical": 0.3854198455810547,
+      "persistence": 0.5640882783365607
+    },
+    "calib_error_uncalibrated": {
+      "raw_v2": 0.1691596508026123,
+      "practical": 0.10734990984201431,
+      "persistence": 0.14762668255800201
+    },
+    "calib_error_calibrated": {
+      "raw_v2": 0.1691596508026123,
+      "practical": 0.012978097423911095,
+      "persistence": 0.14762668255800201
+    },
+    "param_shift_noise02": {
+      "raw_v2": 1.3014419078826904,
+      "practical": 0.2575306296348572,
+      "persistence": 0.34402180023467255
+    },
+    "param_shift_clean": {
+      "raw_v2": 0.04045340046286583,
+      "practical": 0.07135701179504395,
+      "persistence": 0.06411449779685563
+    }
+  }
+}

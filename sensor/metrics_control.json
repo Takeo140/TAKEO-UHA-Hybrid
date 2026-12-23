@@ -1,0 +1,57 @@
+{
+  "plant": "pendulum q''=-sin q -0.1 dq + u, |u|<=3, dt=0.025, 200 steps",
+  "model": {
+    "one_step_rmse": 0.0003586502862162888,
+    "rollout25_rmse": 0.006083153188228607,
+    "params": 17538
+  },
+  "pd_tuned": {
+    "kp": 4.5,
+    "kd": 2.6
+  },
+  "sensor_corruption": {
+    "sigma": 0.03,
+    "missing": 0.05,
+    "missing_ch": 0.05,
+    "outlier": 0.02
+  },
+  "test_cases": 10,
+  "results": {
+    "zero": {
+      "cost_mean": 271.84851126208537,
+      "settle_err_mean": 0.8157073349394031,
+      "success_rate": 0.0,
+      "hz": 74588.60978971235
+    },
+    "pd_clean": {
+      "cost_mean": 60.04364091805165,
+      "settle_err_mean": 0.10624628284336055,
+      "success_rate": 0.0,
+      "hz": 55520.236149075725
+    },
+    "mpc_clean": {
+      "cost_mean": 60.412495306571635,
+      "settle_err_mean": 0.005972572099509054,
+      "success_rate": 1.0,
+      "hz": 22.232619898006742
+    },
+    "pd_sensor_raw": {
+      "cost_mean": 61.06740588645755,
+      "settle_err_mean": 0.11541231363304465,
+      "success_rate": 0.0,
+      "hz": 20514.909403941765
+    },
+    "pd_sensor_filtered": {
+      "cost_mean": 62.448919700818465,
+      "settle_err_mean": 0.1077713352634325,
+      "success_rate": 0.0,
+      "hz": 17494.781977592953
+    },
+    "mpc_sensor_filtered": {
+      "cost_mean": 67.81993907648351,
+      "settle_err_mean": 0.005833596108132666,
+      "success_rate": 1.0,
+      "hz": 22.991284388599233
+    }
+  }
+}
