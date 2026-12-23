@@ -58,3 +58,13 @@ rollout-10 0.0042. Quadratic corrector: RMSE 0.000062 / rollout 0.0104.
 hybrid.py (v2 model), v2_params.json (gated weights + corrector
 coefficients), unified/symplectic/uha/acm model code and weights,
 physics.py, PhysAI_Safety.lean, metrics_v2_test.json, LICENSE.
+
+
+## Practical sensor / control (sensor/)
+
+Practical sensor version is in [`sensor/`](sensor/) (`sensor.py`, `robust.py`, `control.py`, `metrics.json`, `metrics_control.json`, `README.md`, and `takeo-uha-sensor.zip`). See [`sensor/README.md`](sensor/README.md) for details.
+
+- Sensor (synthetic only): at noise 0.03, RMSE **0.0147** vs raw **0.150**.
+- Control (synthetic only): MPC success **100%**, steady-state error **0.006** vs PD **0.106**.
+
+These sensor/control results are synthetic only and are not validated on real hardware.
