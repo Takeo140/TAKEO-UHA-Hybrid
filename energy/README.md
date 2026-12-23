@@ -28,6 +28,12 @@ Baseline: standard causal Transformer, d_model=128, 3 layers, 4 heads
 (same size class as tiny-english-transformer / tiny-physical-transformer),
 trained on the same data.
 
+Reliability of the numbers: parameter counts and MACs/token are deterministic
+counts. RMSE and validation loss are measured values for the published weights
+on the stated data (single seed for the final models). Latency is measured on
+this CPU and will vary by machine and implementation. Energy in joules is
+not measured.
+
 ### Physical AI (5 synthetic systems, window 16, 11,500 test windows, seed 999)
 
 | model | params | MACs/token | test RMSE | latency batch32 |
@@ -36,7 +42,11 @@ trained on the same data.
 | Transformer baseline | 612,356 | 603,136 | 0.002114 | 20.2 ms |
 | persistence | — | — | 0.015345 | — |
 
-**9.0x fewer MACs, 9.0x fewer parameters, better RMSE, ~3.3x lower latency.**
+In this single-seed final run: **9.0x fewer MACs, 9.0x fewer parameters,
+lower RMSE, ~3.3x lower latency.** The final DCE model was trained for
+3,600 steps versus 600 steps for the Transformer baseline, so this is an
+inference-cost comparison at the achieved performance, not an equal-training
+comparison.
 
 ### Generative AI (character-level, 81-char vocab, corpus-v2 2.67M chars, seq 64)
 
@@ -45,8 +55,11 @@ trained on the same data.
 | **DCE generative (3L, d_complex=96)** | **170,865** | **158,976** | **1.453** | **0.63 ms/token recurrent (batch32)** |
 | Transformer baseline | 632,017 | 649,344 | 1.692 | 1.83 ms/token amortized (batch32) |
 
-**4.1x fewer MACs, 3.7x fewer parameters, lower val loss, ~2.9x lower
-per-token latency in recurrent mode.**
+In this single-seed final run: **4.1x fewer MACs, 3.7x fewer parameters,
+lower val loss, ~2.9x lower per-token latency in recurrent mode.** The final
+DCE model was trained for 6,000 steps versus 800 steps for the Transformer
+baseline, so this is an inference-cost comparison at the achieved
+performance, not an equal-training comparison.
 
 Sample (temperature 0.7, prompt "The music"):
 
@@ -58,10 +71,15 @@ that did not incidere it. I believe my room.
 "My daughter than the
 ```
 
-Equal-step and equal-wall-clock comparisons are also in `metrics.json`
-(at equal steps the Transformer is ahead on language val loss, 1.69 vs 2.06
-at 800 steps; the final DCE model above was trained longer — 6,000 steps —
-which does not change its inference cost).
+Equal-step and equal-wall-clock comparisons are also in `metrics.json`.
+After equal-step tuning, a paired three-seed check (seeds 0, 1, 2; tuned DCE
+learning rate 5e-3; configuration selected on validation data) did not beat
+the Transformer: physical mean test RMSE was 0.002237 for DCE versus 0.002093
+for the Transformer at 600 steps (6.9% worse, 0/3 wins, at 1/9.0 the MACs),
+and generative mean held-out loss was 1.8934 versus 1.7041 at 800 steps
+(11.1% worse, 0/3 wins, at 1/4.1 the MACs). The firm claim is therefore the
+lower inference computation; equal-training performance superiority is not
+established.
 
 ## Honest limits
 
