@@ -68,3 +68,13 @@ Practical sensor version is in [`sensor/`](sensor/) (`sensor.py`, `robust.py`, `
 - Control (synthetic only): MPC success **100%**, steady-state error **0.006** vs PD **0.106**.
 
 These sensor/control results are synthetic only and are not validated on real hardware.
+
+## Energy-saving AI (energy/)
+
+Discrete-complex energy AI in both physical and generative forms is in
+`energy/` (see `energy/README.md`). No attention: a diagonal complex
+recurrence with discrete phases (multiples of 2*pi/16) gives O(d) work
+per token. Measured on CPU vs a d_model=128 3-layer Transformer baseline:
+physical RMSE **0.001997** vs 0.002114 with **9.0x fewer MACs/token**;
+generative val loss **1.453** vs 1.692 with **4.1x fewer MACs/token**.
+Joules are not measured; MACs and latency are. Synthetic/small-scale only.

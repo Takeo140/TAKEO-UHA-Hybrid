@@ -1,0 +1,72 @@
+{
+  "physical": {
+    "dce": {
+      "params": 68100,
+      "test_rmse": 0.002332757692784071,
+      "train_sec": 38.8,
+      "macs_per_token_ctx16": 67072,
+      "latency_ms_batch32": 13.513
+    },
+    "transformer": {
+      "params": 612356,
+      "test_rmse": 0.0021137953735888004,
+      "train_sec": 126.4,
+      "macs_per_token_ctx16": 603136,
+      "latency_ms_batch32": 20.189
+    },
+    "persistence_rmse": 0.015344612300395966,
+    "test_windows": 11500,
+    "dce_equal_time": {
+      "steps": 1800,
+      "train_sec": 98.8,
+      "test_rmse": 0.0020294866990298033
+    }
+  },
+  "generative": {
+    "dce": {
+      "params": 87761,
+      "val_loss": 2.0609,
+      "train_sec": 74.4,
+      "macs_per_token_ctx64": 76416,
+      "latency_ms_batch32_seq64": 21.039
+    },
+    "transformer": {
+      "params": 632017,
+      "val_loss": 1.6916,
+      "train_sec": 297.1,
+      "macs_per_token_ctx64": 649344,
+      "latency_ms_batch32_seq64": 117.359
+    },
+    "vocab": 81,
+    "dce_sample": "The musice had of the with in out an seary at\ninster of the pand, the gettened to him; how she refored farlering of the\nublind recould have ut all not her had she sconing. Bennet her and then that being\nthe mo",
+    "dce_equal_time": {
+      "steps": 3200,
+      "train_sec": 304.8,
+      "val_loss": 1.714
+    }
+  },
+  "energy_note": "MACs/token is an analytic count; latency measured on this CPU. No power meter available, so joules are not claimed; relative energy is expected to track MACs on comparable hardware.",
+  "final": {
+    "physical": {
+      "config": "2 layers, d_complex=64",
+      "params": 68100,
+      "macs_per_token_ctx16": 67072,
+      "test_rmse": 0.001997478771954775,
+      "train_steps": 3600,
+      "train_sec": 199.7,
+      "latency_ms_batch32": 6.081
+    },
+    "generative": {
+      "config": "3 layers, d_complex=96, lr=3e-3",
+      "params": 170865,
+      "macs_per_token_ctx64": 158976,
+      "val_loss": 1.4529,
+      "train_steps": 6000,
+      "train_sec": 1085.0,
+      "latency_ms_batch32_seq64": 97.65,
+      "sample": "The music of delightful the head of the politions of seemed to rather gentleman; but he touthles. My daress with his manner, and the strange that did not incidere it. I believe my room.\"\n\n\"My daughter than the",
+      "recurrent_latency_ms_per_token_batch32": 0.632,
+      "transformer_amortized_ms_per_token_batch32": 1.834
+    }
+  }
+}

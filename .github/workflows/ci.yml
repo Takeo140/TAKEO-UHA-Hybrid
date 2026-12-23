@@ -11,4 +11,5 @@ jobs:
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install numpy pytest
       - run: python -m pytest tests/ -q
+      - run: python -m pytest energy/tests/ -q
       - run: python hybrid.py
